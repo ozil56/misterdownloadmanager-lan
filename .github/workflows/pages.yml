@@ -1,8 +1,7 @@
 # Builds misterdownloadmanager.com (tools/website/build.py: website/, docs/, CHANGELOG.md and the
 # language list, then every page again in each language of i18n/site/, tools/website/sitei18n.py)
-# and publishes it with GitHub Pages, on every push to main that touches them, and
-# once a day so the repository's star, fork and issue counts and its contributors (the home page,
-# /contributors.html, the News page; tools/contributors.py) on the site stay current.
+# and publishes it with GitHub Pages. Automatic deployment is for the upstream site.
+# A fork with Pages configured can run this workflow manually.
 name: Website
 
 on:
@@ -18,8 +17,6 @@ on:
       - "tools/website/**"
       - "tools/contributors.py"
       - ".github/workflows/pages.yml"
-  schedule:
-    - cron: "17 4 * * *"
   workflow_dispatch:
 
 # Read-only; only the deploy job may publish the site.
@@ -32,6 +29,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.repository == 'anefzaoui/misterdownloadmanager' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

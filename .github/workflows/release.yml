@@ -511,9 +511,10 @@ jobs:
             Set-Content -Encoding utf8 notes.md ($stores + $invite + $thanks.Trim())
             gh release create "${{ github.ref_name }}" --latest --title $title --notes-file notes.md --generate-notes $all
           }
-          # The website links to the latest published release: rebuild it now that the files are
-          # there (a release made with this token starts no workflow by itself).
-          gh workflow run pages.yml --ref main
+          # Refresh the upstream website once the release files are available.
+          if ($env:GITHUB_REPOSITORY -eq 'anefzaoui/misterdownloadmanager') {
+            gh workflow run pages.yml --ref main
+          }
 
   docker:
     # A published Docker image for servers and NAS systems (docs/server.md, Dockerfile).
